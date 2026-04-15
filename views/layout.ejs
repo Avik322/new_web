@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title><%= typeof title !== 'undefined' ? title : 'Dashboard' %></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<!-- Стили и шрифты -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300;400;600&family=Tomorrow:wght@500&display=swap">
+
+<!-- Иконки -->
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="/css/style.css">
+
+<!-- Библиотеки JS -->
+<script src="/vendor/chart.js/chart.umd.js"></script>
+</head>
+    <body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <a href="/monitor" class="sidebar-icon <%= title === 'Монитор' ? 'active' : '' %>">
+                <%- include('partials/icons/icon_monitor') %>
+            </a>
+            <a href="/archives" class="sidebar-icon <%= title === 'Архивы' ? 'active' : '' %>">
+                <%- include('partials/icons/icon_analitics') %>   
+            </a>
+            <a href="/otchet" class="sidebar-icon <%= title === 'Отчеты' ? 'active' : '' %>">
+                <%- include('partials/icons/icon_rep') %>
+            </a>
+            <a href="/settings" class="sidebar-icon <%= title === 'Настройки' ? 'active' : '' %>">
+                <%- include('partials/icons/icon_settings') %>
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <!-- Хедер с заглушками -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="header-logo-box">
+                        <div class="logo-composite">
+                            <%- include('partials/icons/anax_logo') %>
+                        </div>
+                    </div>
+                    <div class="page-title"><%= title === 'Монитор' ? 'СТАТИСТИКА ПО БЛОКАМ' : 'МОНИТОРИНГ' %></div>
+                </div>
+
+                <!-- Добавляем inline-style для гарантии, что это flex-контейнер -->
+                <div class="header-widgets" style="display: flex; align-items: center;">
+                    
+                    <!-- Блоки -->
+                    <% if (!locals.hideBlocks) { %>
+                    <div class="h-widget js-clickable" data-type="blocks">
+                        <div class="h-widget-labels">
+                            <div class="h-widget-title">Блоки-климат</div>
+                            <div class="h-widget-sub">выбрано</div>
+                        </div>
+                        <div class="h-widget-value-box">
+                            <div class="h-widget-value" id ="header-system-count"></div>
+                            <div class="h-widget-arrow"></div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <!-- Даты (Начало и Конец) -->
+                    <% if (!locals.hideDates) { %>
+                    <div class="h-widget js-clickable js-date-start" data-type="date">
+                        <div class="h-widget-labels">
+                            <div class="h-widget-title">Начальная дата</div>
+                            <div class="h-widget-sub" id="header-date-from-month"></div>
+                        </div>
+                        <div class="h-widget-value-box">
+                            <div class="h-widget-value" id="header-date-from-day"></div>
+                            <div class="h-widget-arrow"></div>
+                        </div>
+                    </div>
+                    <div class="h-widget js-clickable js-date-end" data-type="date">
+                        <div class="h-widget-labels">
+                            <div class="h-widget-title">Конечная дата</div>
+                            <div class="h-widget-sub" id="header-date-to-month"></div>
+                        </div>
+                        <div class="h-widget-value-box">
+                            <div class="h-widget-value" id="header-date-to-day">-</div>
+                            <div class="h-widget-arrow"></div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <!-- Интервал -->
+                    <% if (!locals.hideInterval) { %>
+                    <div class="h-widget js-clickable" data-type="interval">
+                        <div class="h-widget-labels">
+                            <div class="h-widget-title">Интервал данных</div>
+                            <div class="h-widget-sub">минут</div>
+                        </div>
+                        <div class="h-widget-value-box">
+                            <div class="h-widget-value" id="header-interval-val">-</div>
+                            <div class="h-widget-arrow"></div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <!-- Параметры -->
+                    <% if (!locals.hideParams) { %>
+                    <div class="h-widget js-clickable border-0" data-type="params">
+                        <div class="h-widget-labels">
+                            <div class="h-widget-title">Параметры</div>
+                            <div class="h-widget-sub">выбрано</div>
+                        </div>
+                        <div class="h-widget-value-box">
+                            <div class="h-widget-value" id="header-params-count">-</div>
+                            <div class="h-widget-arrow"></div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+            </header>
+        <section class="content-scroll">
+            <%- body %>
+        </section>
+
+        <% if (!locals.hideBlocks) { %>
+        <footer class="bottom-tabs">
+            <div class="tab-item active"> не подсвет</div>
+            <div class="tab-item">подсвет</div>
+            <div class="tab-item-add">+</div>
+        </footer>
+        <% } %>
+    </main>
+</div>
+
+  <script src="/js/common.js"></script>
+</body>
+</html>

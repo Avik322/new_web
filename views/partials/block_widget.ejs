@@ -1,0 +1,46 @@
+<!-- Добавляем data-system -->
+<div class="widget-card" data-block="<%= block_id %>" data-system="<%= system_id %>">
+    <div class="widget-header">
+        <div class="widget-title"><%= title %></div>
+        <div class="widget-log">
+            <div><span>12:00</span> Включение полива</div>
+        </div>
+    </div>
+    
+    <div class="widget-params-grid">
+        <% 
+        const params = [
+            { id: 'air_temp', label: 'ТЕМПЕРАТУРА', unit: '°C', color: '#FF005C', min: 0, max: 1 },
+            { id: 'co2', label: 'CO2 УРОВЕНЬ', unit: 'ppm', color: '#00B2FF', min: 0, max: 1 },
+            { id: 'lux', label: 'ОСВЕЩЕННОСТЬ', unit: 'lux', color: '#2B59FF', min: 0, max: 1 },
+            { id: 'humidity', label: 'ВЛАЖНОСТЬ', unit: '%', color: '#00FFAD', min: 0, max: 1 },
+            { id: 'mass_avg', label: 'ВЕС (СРЕДНИЙ)', unit: 'kg', color: '#FF9900', min: 0, max: 1 }
+        ];
+        %>
+
+        <% params.forEach(p => { %>
+            <div class="param-item">
+                <div class="p-name"><%- p.label %></div>
+                <div class="p-val-box">
+                    <span class="p-val js-val" data-param="<%= p.id %>">--</span>
+                    <span class="p-unit text-uppercase"><%= p.unit %></span>
+                </div>
+                <div class="p-chart-wrap">
+                    <div class="chart-scale-labels">
+                        <span><%= p.max %></span>
+                        <span><%= p.max / 2 %></span>
+                        <span>0</span>
+                    </div>
+                    <div class="chart-canvas-container">
+                        <canvas class="js-chart" 
+                                data-param="<%= p.id %>" 
+                                data-color="<%= p.color %>"
+                                data-min="<%= p.min %>"
+                                data-max="<%= p.max %>"></canvas>
+                        <div class="p-marker p-marker-current js-marker-curr"></div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
